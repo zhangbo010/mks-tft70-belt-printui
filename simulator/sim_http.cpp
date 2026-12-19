@@ -11,6 +11,7 @@
 
 extern "C" uint16_t sim_fb[800*480];
 extern "C" int sim_log_count(void);
+extern "C" int sim_printing;
 extern "C" const char *sim_log_line(int i);
 extern "C" void sim_log_clear(void);
 void sim_reset_state(void);
@@ -154,6 +155,8 @@ int main(int argc, char **argv) {
         else if (strncmp(path, "/log", 4) == 0) {
             char *pf = strstr(path, "from="); int from = pf ? atoi(pf + 5) : 0;
             send_json(fd, log_json(from));
+        } else if (strncmp(path, "/printing", 9) == 0) {
+            char *po = strstr(path, "on="); int on = po ? atoi(po + 3) : 0; sim_printing = on ? 1 : 0; send_json(fd, std::string("{\"printing\":") + (on ? "1" : "0") + "}");
         } else if (strncmp(path, "/home", 5) == 0) { sim_reset_state(); ui_page_goto(UI_PAGE_HOME); send_json(fd, "{\"page\":0}"); }
         else if (strncmp(path, "/state", 6) == 0) { send_json(fd, std::string("{\"page\":") + std::to_string((int)ui_page_current()) + "}"); }
         else send_html(fd, PAGE);
