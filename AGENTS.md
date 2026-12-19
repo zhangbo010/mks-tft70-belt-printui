@@ -1,6 +1,6 @@
 # AGENTS.md — 给后续接手 Agent 的须知
 
-本文件最后更新：**2026-12-19**　仓库：zhangbo010/mks-tft70-belt-printui（private）
+本文件最后更新：**2026-12-19**　仓库：zhangbo010/mks-tft70-belt-printui（public）
 
 **先读 [README.md](README.md)**（目录 / 构建 / 刷机）；时间线看 [CHANGELOG.md](CHANGELOG.md)；
 本次重编的命令与校验值看 [docs/REBUILD_2026-12-19.md](docs/REBUILD_2026-12-19.md)。

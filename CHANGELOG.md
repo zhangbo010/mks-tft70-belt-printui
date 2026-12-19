@@ -14,7 +14,7 @@
   - platformio.ini 的 Windows 绝对路径 ldscript 改为 `buildroot/share/PlatformIO/variants/MARLIN_F4x7Vx/ldscript.ld`。
   - 启用 xPack 14.2.1 工具链（Homebrew GCC16 无 newlib / 默认 C23 会 fail）。
   - 处理了失效的 ~/.platformio/packages 软链接。
-- 新增 README.md、AGENTS.md、CHANGELOG.md、docs/REBUILD_2026-12-19.md，发布到 GitHub（private）。
+- 新增 README.md、AGENTS.md、CHANGELOG.md、docs/REBUILD_2026-12-19.md，发布到 GitHub（public）。
 - **没有上机实测**。
 
 - 新增 `simulator/` 主机端 UI 渲染器（真实 ui_app 绘制代码 + 内存帧缓冲 + 假状态），输出 9 张 PNG / preview.html。

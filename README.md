@@ -63,6 +63,43 @@ open preview.html
 - **交互版 + G-code 控制台**：`cd simulator && ./build/tft70_sim_http 8777` → 打开 http://127.0.0.1:8777/，点左边画面=触摸，右边实时显示该按钮发出的 G-code。
 - 细节：[simulator/README.md](simulator/README.md)。
 
+## 程序显示样式（480×800 逻辑屏）
+
+新 UI 是 480×800 的**逻辑竖屏**（物理 800×480，逆时针 90° 映射，见 UI_FAKE_PORTRAIT=1）。样式全部由 `User/ui_app` 的绘制代码逐像素生成，不是 UI 素材图：
+
+- **底/顶栏**：深灰蓝底 `UI_COL_BG=0x10A2`、顶栏 `UI_COL_TITLE=0x18C3`，100px 顶栏中上方一条高亮条 `UI_COL_TITLE2`；顶栏白字 `X: 0.00  Y: 0.00  Z: 0.00`。
+- **宫格**：2×4 格（每格 228×165，间距 8，起点 x=8、y=108），大圆角（按钮 `BTN_R=18`、面板 `PANEL_R=16`），按下会变暗/下沉并带阴影。
+- **配色**：`ui_gfx.h` 里 `UI_COL_BTN0..BTN7` 轮流用 青蓝/青绿/琥珀/橙/紫蓝/青绿/灰紫/钢蓝；停止键红色 `UI_COL_STOP=0xC145`，选中框 `UI_COL_SEL=0xFD20`。
+- **字**：中文 `GUI_FontHZ_fontHz18` 点阵字（GBK）；数字/ASCII 用 `ui_gfx_text` 的 16×32 字体（scale=2）；图标来自 `ui_icon_data.c` 的 100×100 位图。
+- **页面**：首页 / 操作 / 移动 / 回零轴 / 预热 / 挤出 / 设置 / 更多 + 打印中首页；页面用 `ui_page_vtbl_t`（on_enter/on_paint/on_press/on_drag/on_release/on_tap/on_poll），由 `ui_page_goto()` 切换。
+
+![九宫格总览](simulator/out/contact_sheet.png)
+
+| 首页 | 操作 TOOL | 移动 MOVE |
+|---|---|---|
+| [![首页](simulator/out/01_home.png)](simulator/out/01_home.png) | [![操作](simulator/out/02_tool.png)](simulator/out/02_tool.png) | [![移动](simulator/out/03_move.png)](simulator/out/03_move.png) |
+| 顶部状态栏 + 文件列表（文件图标卡、↑↓/刷新）；下方 2×2 色块：挤出（T0/T1 温度）、操作、打印（◀ 次数 ▶，1=单次，0=∞）、红色停止。 | 移动、回零、换料、BEEP、CAL（触摸校准）、返回。 | X+ X- Y+ Y- Z+ Z-，步进 1.0，返回。 |
+
+| 回零轴 HOME_AXES | 预热 PREHEAT | 挤出 EXTRUDE |
+|---|---|---|
+| [![回零轴](simulator/out/04_home_axes.png)](simulator/out/04_home_axes.png) | [![预热](simulator/out/05_preheat.png)](simulator/out/05_preheat.png) | [![挤出](simulator/out/06_extrude.png)](simulator/out/06_extrude.png) |
+| X / Y / Z / 全 / 关闭 / 返回。 | 加热 / 停止 / 热床 / 关闭 / 返回。 | T0/T1 当前温度 + 设定值（左右箭头调温，步进 1℃、长按 10℃），进料/退料长度 10，比例条 100%，返回。 |
+
+| 设置 SET | 更多 MORE | 打印中首页 |
+|---|---|---|
+| [![设置](simulator/out/07_set.png)](simulator/out/07_set.png) | [![更多](simulator/out/08_more.png)](simulator/out/08_more.png) | [![打印中](simulator/out/09_home_printing.png)](simulator/out/09_home_printing.png) |
+| 更新（刷新 SD 列表）/ CAL / 返回。 | 预热 / 移动 / 回零 / 返回。 | 文件、重复 x3、已打 1、预计时间 20:00、单件时间 15:20、绿色进度条 57%；下方挤出/操作、打印/停止。 |
+
+### 交互模拟器 + G-code 控制台
+
+![交互模拟器 + G-code 控制台](simulator/out/interactive_console.png)
+
+浏览器打开 http://127.0.0.1:8777/ ：左边是真实 `ui_pages` 画出的可点击画面（点击 → on_press → on_release → on_tap），右边是 G-code / 命令控制台。已实测：进入挤出版画面时日志出现 `T0 / M105 / M221 S100`，点 T0 右箭头出现 `M104 T0 S100`（源码上限 UI_TEMP_MAX=100）。
+
+运行：`cd simulator && ./build.sh` 会生成静态渲染与 `build/tft70_sim`、`build/tft70_sim_http`；本机执行 `./build/tft70_sim_http 8777` 后打开 http://127.0.0.1:8777/ 。静态图在 `simulator/out/`，浏览器总览 `simulator/preview.html`。
+
+注意：这是渲染级模拟，状态是假数据（205/34℃、坐标 0、4 个示例 .gcode），不模拟触摸 ADC/串口/SD/打印确认流程；点击支持单点，还没有长按/拖动/滑条。命令文本是按 `ui_marlin.cpp` 的格式由 sim_stubs 重放，不是串口抓包。
+
 ## 主板 Marlin：LTY_Marlin-2.1.3-b2/
 
 - 板：**MOTHERBOARD BOARD_MKS_MONSTER8_V2**；PlatformIO env：**mks_monster8_usb_flash_drive_msc**。
@@ -131,4 +168,4 @@ cd LTY_Marlin-2.1.3-b2
 
 - MKS-TFT70 原固件：LICENSE 在 MKS-TFT70-Firmware-master/MKS-TFT70-Firmware-master/LICENSE（MKS 原许可）。
 - Marlin：GPLv3，LTY_Marlin-2.1.3-b2/LICENSE。
-- 这是内部项目快照，GitHub 仓库为 **private**。
+- GitHub 仓库为 **public（开放）**。
