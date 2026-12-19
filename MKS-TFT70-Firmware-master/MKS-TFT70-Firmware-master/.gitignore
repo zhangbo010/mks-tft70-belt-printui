@@ -1,0 +1,27 @@
+# GCC 中间产物（保留脚本与链接脚本）
+build_gcc/build/
+build_gcc/build_sd/
+build_gcc/_v64.bin
+build_gcc/*.lst
+
+# IAR 本地配置 / 编译缓存
+EWARM/settings/
+EWARM/**/Obj/
+EWARM/**/List/
+EWARM/**/Exe/
+EWARM/**/BrowseInfo/
+
+# 通用
+*.o
+*.d
+*.crf
+*.dep
+*.bak
+*.tmp
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+*.user
+*.uvguix.*

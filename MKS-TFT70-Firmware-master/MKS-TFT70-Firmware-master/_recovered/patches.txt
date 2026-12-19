@@ -1,0 +1,195 @@
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\Drivers\CMSIS\Device\ST\STM32F4xx\Source\Templates\system_stm32f4xx.c
+OLD: '#define VECT_TAB_OFFSET  0x00 /*!< Vector Table base offset field.'
+NEW/INFO: '#define VECT_TAB_OFFSET  0x0000C000U /*!< Vector Table base offset field.'
+
+=== Write e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\build_gcc\STM32F407VE.ld
+NEW/INFO: 'len=2070'
+
+=== Write e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\build_gcc\openocd.cfg
+NEW/INFO: 'len=129'
+
+=== Write e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\build_gcc\Makefile
+NEW/INFO: 'len=9865'
+
+=== Write e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\Inc\type_define.h
+NEW/INFO: 'len=192'
+
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\Src\stm32f4xx_it.c
+OLD: '/* USER CODE BEGIN 0 */\n#include "tim.h"'
+NEW/INFO: '/* USER CODE BEGIN 0 */\n#include "tim.h"\n#include "time_tick.h"'
+
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\User\others\mks_touch_screen.c
+OLD: '#include "spi_flash.h"'
+NEW/INFO: '#include "spi_flash.h"\n#include <stdlib.h>'
+
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\User\others\pic.c
+OLD: '\tint *ps1;'
+NEW/INFO: '\tchar *ps1;'
+
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\User\others\pic.c
+OLD: '\t\tps1 = (uint32_t *)strstr(bmp_public_buf,";simage:");'
+NEW/INFO: '\t\tps1 = strstr((char *)bmp_public_buf,";simage:");'
+
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\build_gcc\Makefile
+OLD: 'CFLAGS = $(MCU) $(C_DEFS) $(C_INCLUDES) $(OPT) -Wall -fdata-sections -ffunction-'
+NEW/INFO: 'CFLAGS = $(MCU) $(C_DEFS) $(C_INCLUDES) $(OPT) -Wall -fdata-sections -ffunction-sections -include $(TOP)/Inc/dump_define.h -Wno-pointer-sign -Wno-return-type -Wno-unused-function -Wno-unused-variable '
+
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\build_gcc\Makefile
+OLD: 'CXXFLAGS = $(CFLAGS) -std=gnu++11 -fno-exceptions -fno-rtti'
+NEW/INFO: 'CXXFLAGS = $(CFLAGS) -std=gnu++11 -fno-exceptions -fno-rtti -fpermissive'
+
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\build_gcc\Makefile
+OLD: '\t$(TOP)/Drivers/libstmf4/source/stm32f4xx_gpio.c \\\n\t$(TOP)/Drivers/libstmf4/sour'
+NEW/INFO: '\t$(TOP)/Drivers/libstmf4/source/stm32f4xx_gpio.c \\\n\t$(TOP)/Drivers/libstmf4/source/stm32f4xx_spi.c \\'
+
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\User\others\ili9320.c
+OLD: '#include "stm32f4xx_fsmc.h"   //skyblue'
+NEW/INFO: '#include "stm32f4xx_fsmc.h"   //skyblue\n#include "stm32f4xx_gpio.h"'
+
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\User\others\ili9320.c
+OLD: '#include "stm32f4xx_fsmc.h"   //skyblue\n#include "stm32f4xx_gpio.h"'
+NEW/INFO: '#include "stm32f4xx_fsmc.h"   //skyblue'
+
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\User\others\ili9320.c
+OLD: '#if 0\nvoid GPIO_PinAFConfig(GPIO_TypeDef* GPIOx, uint16_t GPIO_PinSource, uint8_'
+NEW/INFO: 'void GPIO_PinAFConfig(GPIO_TypeDef* GPIOx, uint16_t GPIO_PinSource, uint8_t GPIO_AF);'
+
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\User\others\ili9320.c
+OLD: '#include "mks_cfg.h"\n\nu16 DeviceCode;'
+NEW/INFO: '#include "mks_cfg.h"\n\nvoid GPIO_PinAFConfig(GPIO_TypeDef* GPIOx, uint16_t GPIO_PinSource, uint8_t GPIO_AF);\n\nu16 DeviceCode;'
+
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\User\others\ili9320.c
+OLD: 'void GPIO_PinAFConfig(GPIO_TypeDef* GPIOx, uint16_t GPIO_PinSource, uint8_t GPIO'
+NEW/INFO: ''
+
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\User\others\ili9320.c
+OLD: '}\nvoid GPIO_PinAFConfig(GPIO_TypeDef* GPIOx, uint16_t GPIO_PinSource, uint8_t GP'
+NEW/INFO: '}\n//skyblue add end'
+
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\User\others\mks_cfg.h
+OLD: '\tvolatile volatile float desireBedTempBak;'
+NEW/INFO: '\tvolatile float desireBedTempBak;'
+
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\build_gcc\Makefile
+OLD: '######################################\n# Objects\n###############################'
+NEW/INFO: '######################################\n# Objects (keep path-based names to avoid .c/.cpp basename clashes)\n######################################\nOBJECTS = $(patsubst $(TOP)/%,$(BUILD_DIR)/%,$(C_SOURC'
+
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\build_gcc\Makefile
+OLD: '$(BUILD_DIR)/%.o: %.s Makefile | $(BUILD_DIR)\n\t$(AS) -c $(ASFLAGS) $< -o $@'
+NEW/INFO: '$(BUILD_DIR)/%.o: %.s Makefile | $(BUILD_DIR)\n\t@mkdir -p $(dir $@)\n\t$(AS) -c $(ASFLAGS) $< -o $@\n\n######################################\n# Rules\n######################################\nall: $(BUILD_DIR'
+
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\build_gcc\Makefile
+OLD: '######################################\n# Objects (keep path-based names to avoid'
+NEW/INFO: '######################################\n# Objects\n######################################\nOBJECTS = $(addprefix $(BUILD_DIR)/,$(notdir $(C_SOURCES:.c=.o)))\nOBJECTS += $(patsubst $(TOP)/%.cpp,$(BUILD_DIR'
+
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\build_gcc\Makefile
+OLD: 'clean:\n\trm -rf $(BUILD_DIR)'
+NEW/INFO: 'clean:\n\t-if exist build rmdir /S /Q build'
+
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\build_gcc\Makefile
+OLD: 'OBJECTS += $(patsubst $(TOP)/%.cpp,$(BUILD_DIR)/%_cxx.o,$(CPP_SOURCES))'
+NEW/INFO: 'OBJECTS += $(addprefix $(BUILD_DIR)/,$(notdir $(CPP_SOURCES:.cpp=_cxx.o)))'
+
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\build_gcc\Makefile
+OLD: '$(BUILD_DIR)/%_cxx.o: $(TOP)/%.cpp Makefile | $(BUILD_DIR)\n\t$(CXX) -c $(CXXFLAGS'
+NEW/INFO: '$(BUILD_DIR)/%_cxx.o: %.cpp Makefile | $(BUILD_DIR)\n\t$(CXX) -c $(CXXFLAGS) -Wa,-a,-ad,-alms=$(BUILD_DIR)/$(_cxx.lst $< -o $@'
+
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\build_gcc\Makefile
+OLD: '$(BUILD_DIR)/%_cxx.o: %.cpp Makefile | $(BUILD_DIR)\n\t$(CXX) -c $(CXXFLAGS) -Wa,-'
+NEW/INFO: '$(BUILD_DIR)/%_cxx.o: %.cpp Makefile | $(BUILD_DIR)\n\t$(CXX) -c $(CXXFLAGS) -Wa,-a,-ad,-alms=$(BUILD_DIR)/$(subst .cpp,,$(notdir $<))_cxx.lst $< -o $@'
+
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\User\others\touch_calibrate.cpp
+OLD: '#include "touch_calibrate.h"\n#include "lcdConf.h"\n#include "GUITouchConf.h"\n#inc'
+NEW/INFO: '#include "touch_calibrate.h"\n#include "lcdConf.h"\n#include "GUITouchConf.h"\n#include "fontLib.h"\n\n#define LANG_ENGLISH 3\n\nextern int  GUI_TOUCH_X_MeasureState(void);\nextern CFG_ITMES gCfgItems;'
+
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\build_gcc\Makefile
+OLD: 'LIBS = -L$(TOP)/Middlewares/GUI -lGUI'
+NEW/INFO: 'LIBS = ../Middlewares/GUI/GUI.a'
+
+=== Write e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\build_gcc\syscalls.c
+NEW/INFO: 'len=1173'
+
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\build_gcc\Makefile
+OLD: 'ASM_SOURCES = \\\n\tstartup_stm32f407xx.s'
+NEW/INFO: 'ASM_SOURCES = \\\n\tstartup_stm32f407xx.s\n\nEXTRA_SOURCES = \\\n\tsyscalls.c'
+
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\build_gcc\Makefile
+OLD: 'OBJECTS = $(addprefix $(BUILD_DIR)/,$(notdir $(C_SOURCES:.c=.o)))'
+NEW/INFO: 'OBJECTS = $(addprefix $(BUILD_DIR)/,$(notdir $(C_SOURCES:.c=.o)))\nOBJECTS += $(addprefix $(BUILD_DIR)/,$(notdir $(EXTRA_SOURCES:.c=.o)))'
+
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\build_gcc\Makefile
+OLD: 'vpath %.c $(sort $(dir $(C_SOURCES)))'
+NEW/INFO: 'vpath %.c $(sort $(dir $(C_SOURCES))) $(dir $(lastword $(MAKEFILE_LIST)))'
+
+=== Write e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\build_gcc\openocd.cfg
+NEW/INFO: 'len=104'
+
+=== Write e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\build_gcc\flash.ps1
+NEW/INFO: 'len=578'
+
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\build_gcc\STM32F407VE.ld
+OLD: ' * Application flash starts at 0x0800C000 (bootloader reserved).'
+NEW/INFO: ' * Application flash starts at 0x08000000 (full image, no bootloader offset).'
+
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\build_gcc\STM32F407VE.ld
+OLD: '  FLASH (rx)  : ORIGIN = 0x0800C000, LENGTH = 976K'
+NEW/INFO: '  FLASH (rx)  : ORIGIN = 0x08000000, LENGTH = 512K'
+
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\Drivers\CMSIS\Device\ST\STM32F4xx\Source\Templates\system_stm32f4xx.c
+OLD: '#define VECT_TAB_OFFSET  0x0000C000U /*!< Vector Table base offset field.'
+NEW/INFO: '#define VECT_TAB_OFFSET  0x00U /*!< Vector Table base offset field.'
+
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\build_gcc\Makefile
+OLD: '\topenocd -f openocd.cfg -c "program $(BUILD_DIR)/$(TARGET).bin 0x0800C000 verify'
+NEW/INFO: '\topenocd -f openocd.cfg -c "program $(BUILD_DIR)/$(TARGET).bin 0x08000000 verify reset exit"'
+
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\build_gcc\flash.ps1
+OLD: 'Write-Host "开始烧录到 0x0800C000 ..."\nopenocd -f openocd.cfg -c "program build/mkstf'
+NEW/INFO: 'Write-Host "开始烧录到 0x08000000 ..."\nopenocd -f openocd.cfg -c "program build/mkstft70.bin 0x08000000 verify reset exit"'
+
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\Src\main.cpp
+OLD: '  NVIC_SetVectorTable(NVIC_VectTab_FLASH, 0xC000);         //有bootloader时，设置为0xC'
+NEW/INFO: '  NVIC_SetVectorTable(NVIC_VectTab_FLASH, 0x0000);         //无bootloader时，设置为0x0000, Options ->Linker ->Edit...-> 0x08000000'
+
+=== Write e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\build_gcc\flash_bootloader_try.ps1
+NEW/INFO: 'len=2194'
+
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\build_gcc\flash_bootloader_try.ps1
+OLD: '$bootBin = $bootFiles[$Variant]\nif (-not (Test-Path $bootBin)) {\n    throw "Boot'
+NEW/INFO: '$bootSrc = $bootFiles[$Variant]\nif (-not (Test-Path $bootSrc)) {\n    throw "Bootloader 文件不存在: $bootSrc"\n}\n\n$appCandidates = @(\n    (Join-Path (Split-Path $scriptDir -Parent) "bootloader_check\\extract\\'
+
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\build_gcc\flash.ps1
+OLD: 'Write-Host "开始烧录到 0x08000000 ..."\nopenocd -f openocd.cfg -c "program build/mkstf'
+NEW/INFO: 'Write-Host "开始烧录到 0x08000000 ..."\nopenocd -f openocd.cfg -c "transport select swd; init; halt 1000; program build/mkstft70.bin 0x08000000 verify; reset run; shutdown"'
+
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\build_gcc\openocd.cfg
+OLD: 'source [find interface/stlink.cfg]\nsource [find target/stm32f4x.cfg]\nreset_confi'
+NEW/INFO: 'source [find interface/stlink.cfg]\nsource [find target/stm32f4x.cfg]\n\n# STM32F407VE = 512KB Flash\nset FLASH_SIZE 0x80000\n\nreset_config srst_only srst_nogate'
+
+=== Write e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\build_gcc\openocd_f407ve.cfg
+NEW/INFO: 'len=251'
+
+=== Write e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\build_gcc\openocd_f407ve512.cfg
+NEW/INFO: 'len=752'
+
+=== Write e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\build_gcc\flash_official_full.ps1
+NEW/INFO: 'len=535'
+
+=== Write e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\build_gcc\flash_official_full.ps1
+NEW/INFO: 'len=561'
+
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\Src\main.cpp
+OLD: '  MX_GPIO_Init();\n  BACKLIGHT = 0;\n  MX_DMA_Init();\n  //MX_FSMC_Init();\n  MX_FAT'
+NEW/INFO: '  MX_GPIO_Init();\n  BACKLIGHT = 0;\n  MX_DMA_Init();\n  MX_FSMC_Init();\n  MX_FATFS_Init();'
+
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\Src\main.cpp
+OLD: '\tDRAW_LOGO();\n\t#if defined(TFT35)\n\tBACKLIGHT = 1;\n\t#endif'
+NEW/INFO: '\tDRAW_LOGO();\n\t#if defined(TFT35)\n\tBACKLIGHT = 1;\n\t#elif defined(TFT70)\n\tBACKLIGHT = 1;\n\t#endif'
+
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\Src\main.cpp
+OLD: '  MX_GPIO_Init();\n  BACKLIGHT = 0;\n  MX_DMA_Init();\n  MX_FSMC_Init();\n  MX_FATFS'
+NEW/INFO: '  MX_GPIO_Init();\n  BACKLIGHT = 0;\n  MX_DMA_Init();\n  // LCD FSMC is initialized inside GUI_Init -> LCD_Initializtion -> LCD_X_Init (NE1/Bank1)\n  // Do NOT call MX_FSMC_Init() here; it configures Bank'
+
+=== StrReplace e:\定制开发程序\广州立体易\MKS-TFT70-Firmware-master\MKS-TFT70-Firmware-master\Src\main.cpp
+OLD: '\tGUI_Init(); \n\n\tMX_USART3_UART_Init(gCfgItems.baud);\n\tHAL_Delay(50);\n\tDRAW_LOGO('
+NEW/INFO: '\tGUI_Init(); \n\n\tMX_USART3_UART_Init(gCfgItems.baud);\n\tHAL_Delay(50);\n\t#if defined(TFT70)\n\tGUI_SetBkColor(GUI_BLUE);\n\tGUI_Clear();\n\t#endif\n\tDRAW_LOGO();'
