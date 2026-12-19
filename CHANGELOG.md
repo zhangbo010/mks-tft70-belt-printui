@@ -18,6 +18,7 @@
 - **没有上机实测**。
 
 - 新增 `simulator/` 主机端 UI 渲染器（真实 ui_app 绘制代码 + 内存帧缓冲 + 假状态），输出 9 张 PNG / preview.html。
+- 新增交互版 `tft70_sim_http`：点击画布 = on_press/on_release/on_tap；旁边 G-code 控制台实时显示按钮发出的命令。
 - 没有上机实测。
 
 ## 2026-09-30 13:11:38 — 最后一版源码改动

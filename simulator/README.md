@@ -1,4 +1,4 @@
-# TFT70 新 UI — 本地主机端模拟器（host renderer）
+# TFT70 新 UI — 本地主机端模拟器（静态渲染 + 交互 G-code 控制台）
 
 > 本目录是 **2026-12-19 新加的**主机端渲染器，不是原工程自带。
 
@@ -37,3 +37,17 @@ open preview.html
 - 这是**渲染级模拟**：状态是假的（温度 205/34、坐标 0、4 个示例 .gcode 文件）。
 - 不模拟真实触摸 ADC / 串口 / SD 卡 / Marlin 打印确认流程 / 蜂鸣器。
 - 不是 emulator，不能替代真机测试；也不改固件行为。
+## 交互模拟 + G-code 控制台（新增）
+
+~~~bash
+cd simulator
+./build/tft70_sim_http 8777
+# 浏览器打开 http://127.0.0.1:8777/
+~~~
+
+- 左侧 canvas 是真实 `ui_pages` 画出来的 480×800 画面，点击 = 把坐标传给 `ui_page_vtbl()->on_press / on_release / on_tap`。
+- 右侧控制台实时显示这一下按钮发出的 G-code：`ui_marlin_send` 直接发送的（移动/加热/挤出/调温等）以及
+  `ui_marlin_temp_set`、`ui_marlin_sd_print_queue`、`ui_marlin_print_stop` 等高级入口模拟出来的命令。
+- 已经实测：首页点「操作」→ page1；返回→首页；点「挤出」→page5，进入时日志出现 T0 / M105 / M221 S100；
+  点 T0 右箭头 → M104 T0 S100（源码 UI_TEMP_MAX=100，所以被限到 100）。
+- 局限：只做单点点击（on_press→on_release→on_tap→on_poll），没有长按/拖动/滑条；状态是假数据；命令序列按 ui_marlin.cpp 的格式在 sim_stubs 中重建，不是真机串口抓包。

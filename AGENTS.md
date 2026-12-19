@@ -85,6 +85,7 @@ cp .pio/build/mks_monster8_usb_flash_drive_msc/firmware.bin ../刷机文件/mks_
 - 它编译的是真实 `User/ui_app` 代码（ui_gfx/ui_font/ui_icon/ui_widget/ui_notify/ui_pages + fontHz18.c）。
 - 局限：只渲染页面，假数据；不模拟触摸 ADC / 串口 / SD / 打印流程。不能当实机测试。
 - 改动 UI 后如果需要新的模拟截图，重跑 build.sh（依赖 macOS clang + Pillow）。
+- 交互版：`./build/tft70_sim_http 8777` → http://127.0.0.1:8777/ ；左画面可点（真实 on_press/on_release/on_tap），右边控制台显示按钮发出的 G-code（sim_stubs 的 ui_marlin_* 会记录；ui_marlin.cpp 里格式为据）。
 
 ## 四、容易踩的坑 / 排错
 

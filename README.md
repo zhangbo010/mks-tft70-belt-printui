@@ -60,6 +60,7 @@ open preview.html
 
 - 已生成 `simulator/out/01_home.png` … `08_more.png` + `09_home_printing.png` + `contact_sheet.png`；`simulator/preview.html` 可总览。
 - 它是**渲染级**模拟（假温度/文件列表），不模拟触摸 ADC、串口、SD 卡；不能替代真机测试。
+- **交互版 + G-code 控制台**：`cd simulator && ./build/tft70_sim_http 8777` → 打开 http://127.0.0.1:8777/，点左边画面=触摸，右边实时显示该按钮发出的 G-code。
 - 细节：[simulator/README.md](simulator/README.md)。
 
 ## 主板 Marlin：LTY_Marlin-2.1.3-b2/
