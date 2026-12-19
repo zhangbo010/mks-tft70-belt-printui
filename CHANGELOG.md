@@ -17,6 +17,9 @@
 - 新增 README.md、AGENTS.md、CHANGELOG.md、docs/REBUILD_2026-12-19.md，发布到 GitHub（private）。
 - **没有上机实测**。
 
+- 新增 `simulator/` 主机端 UI 渲染器（真实 ui_app 绘制代码 + 内存帧缓冲 + 假状态），输出 9 张 PNG / preview.html。
+- 没有上机实测。
+
 ## 2026-09-30 13:11:38 — 最后一版源码改动
 
 - 最后被修改的 3 个文件：`User/ui_app/ui_app.cpp`、`Inc/dump_define.h`、`build_gcc/STM32F407VE.ld`。

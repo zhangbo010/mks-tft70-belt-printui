@@ -49,6 +49,19 @@ docs/                               # 重编记录等补充文档
 | UI_PORTRAIT | 0 | 物理屏固定横屏，不做 MADCTL 旋转 |
 | LCD_FULLSCREEN_TEST | 0 | 0=正常 UI，1=全屏测试图 |
 
+## 本地 UI 模拟器（simulator/，新增）
+
+原工程没有 PC 模拟器；2026-12-19 补了一个**主机端渲染器**：直接编译 `User/ui_app/` 的真实绘制代码，把 LCD 接口换成内存 800×480 帧缓冲 + 假 Marlin 状态，导出 480×800 的 PNG。
+
+~~~bash
+cd simulator && ./build.sh
+open preview.html
+~~~
+
+- 已生成 `simulator/out/01_home.png` … `08_more.png` + `09_home_printing.png` + `contact_sheet.png`；`simulator/preview.html` 可总览。
+- 它是**渲染级**模拟（假温度/文件列表），不模拟触摸 ADC、串口、SD 卡；不能替代真机测试。
+- 细节：[simulator/README.md](simulator/README.md)。
+
 ## 主板 Marlin：LTY_Marlin-2.1.3-b2/
 
 - 板：**MOTHERBOARD BOARD_MKS_MONSTER8_V2**；PlatformIO env：**mks_monster8_usb_flash_drive_msc**。

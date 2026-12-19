@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TFT70 新 UI · 主机端渲染</title>
+<style>
+body{margin:0;background:#0a0f16;color:#d9e5f0;font-family:-apple-system,"PingFang SC",sans-serif}
+main{max-width:1300px;margin:0 auto;padding:24px}
+h1{font-size:26px;margin:8px 0 4px}.sub{color:#8199ad;font-size:13px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:20px}
+figure{margin:0;background:#111a24;border:1px solid #243545;border-radius:12px;padding:10px;text-align:center}
+figure img{width:100%;height:auto;display:block;border-radius:6px}
+figcaption{padding:8px 0 2px;font-size:13px;color:#b7cddd}
+.note{margin-top:16px;padding:12px 14px;border:1px solid #2a4055;border-radius:10px;background:#0d1721;color:#9cb4c8;font-size:13px;line-height:1.7}
+a{color:#68c6ff}
+</style></head><body><main>
+<h1>TFT70 新 UI · 主机端渲染</h1>
+<div class="sub">由 <code>User/ui_app/</code> 真实绘制代码 + 内存帧缓冲 + 假状态渲染（2026-12-19）。不是原工程功能，是本地模拟器。</div>
+<div class="note">温度、坐标、文件列表是模拟值（205/34℃、0.00、4 个示例 .gcode）。<br>
+这是渲染级模拟，不模拟触摸/串口/SD/打印确认流程，不能替代真机测试。<br>
+源码与用法：<a href="README.md">simulator/README.md</a>　总览：<a href="out/contact_sheet.png">contact_sheet.png</a></div>
+<div class="grid">
+<figure><a href="out/01_home.png"><img src="out/01_home.png" alt="首页（正常）"></a><figcaption>首页（正常）</figcaption></figure>
+<figure><a href="out/02_tool.png"><img src="out/02_tool.png" alt="操作 TOOL"></a><figcaption>操作 TOOL</figcaption></figure>
+<figure><a href="out/03_move.png"><img src="out/03_move.png" alt="移动 MOVE"></a><figcaption>移动 MOVE</figcaption></figure>
+<figure><a href="out/04_home_axes.png"><img src="out/04_home_axes.png" alt="回零轴 HOME_AXES"></a><figcaption>回零轴 HOME_AXES</figcaption></figure>
+<figure><a href="out/05_preheat.png"><img src="out/05_preheat.png" alt="预热 PREHEAT"></a><figcaption>预热 PREHEAT</figcaption></figure>
+<figure><a href="out/06_extrude.png"><img src="out/06_extrude.png" alt="挤出 EXTRUDE"></a><figcaption>挤出 EXTRUDE</figcaption></figure>
+<figure><a href="out/07_set.png"><img src="out/07_set.png" alt="设置 SET"></a><figcaption>设置 SET</figcaption></figure>
+<figure><a href="out/08_more.png"><img src="out/08_more.png" alt="更多 MORE"></a><figcaption>更多 MORE</figcaption></figure>
+<figure><a href="out/09_home_printing.png"><img src="out/09_home_printing.png" alt="首页（打印中）"></a><figcaption>首页（打印中）</figcaption></figure>
+</div>
+</main></body></html>

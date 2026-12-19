@@ -77,6 +77,15 @@ cp .pio/build/mks_monster8_usb_flash_drive_msc/firmware.bin ../刷机文件/mks_
 
 细节、工具链准备、Windows 脚本等价物都在 README.md 与 docs/REBUILD_2026-12-19.md。
 
+## 本地 UI 模拟器（simulator/）
+
+- 目的：改完 UI 先在 macOS 上看画面。`cd simulator && ./build.sh` → out/*.png + preview.html。
+- 原理：`sim_stubs.cpp` 用 `sim_fb[800*480]` 替换 LCD_FillRect565/LCD_setWindowArea，并假造 ui_marlin/tick/beep；
+  `sim_main.cpp` 调 `ui_page_goto()` 触各页 on_enter，再按映射还原为 480×800。
+- 它编译的是真实 `User/ui_app` 代码（ui_gfx/ui_font/ui_icon/ui_widget/ui_notify/ui_pages + fontHz18.c）。
+- 局限：只渲染页面，假数据；不模拟触摸 ADC / 串口 / SD / 打印流程。不能当实机测试。
+- 改动 UI 后如果需要新的模拟截图，重跑 build.sh（依赖 macOS clang + Pillow）。
+
 ## 四、容易踩的坑 / 排错
 
 - **Homebrew arm-none-eabi-gcc 16 缺 newlib** → `stdint.h: No such file or directory`。解法见 docs（xPack 14.2.1）。
