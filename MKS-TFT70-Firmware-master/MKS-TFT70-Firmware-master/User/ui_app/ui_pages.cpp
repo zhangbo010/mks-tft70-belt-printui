@@ -2682,6 +2682,9 @@ static void extrude_tap(int lx, int ly)
 
 	c = hit_btn(lx, ly);
 	if (c == 0 || c == 1) {
+		/* 打印中：T0/T1 块只能（用箭头）调温，不能切换当前喷头 */
+		if (ui_marlin_print_active())
+			return;
 		s_ext_tool = c;
 		sprintf(cmd, "T%d", s_ext_tool);
 		ui_marlin_send(cmd);
@@ -2720,8 +2723,6 @@ static void extrude_poll(void)
 
 static void extrude_enter(void)
 {
-	s_ext_tool = 0;
-	s_flow_pct = 100;
 	s_ext_hold_dir = 0;
 	s_ext_hold_cell = 0;
 	s_ext_arrow_tap = 0;
@@ -2737,10 +2738,7 @@ static void extrude_enter(void)
 	if (s_ext_len_load > 100) s_ext_len_load = 100;
 	if (s_ext_len_unload < 1) s_ext_len_unload = 1;
 	if (s_ext_len_unload > 100) s_ext_len_unload = 100;
-	ui_marlin_send("T0");
-	ui_marlin_temp_kick();
 	extrude_paint();
-	extrude_send_flow();
 }
 
 void ui_page_extrude_bind(ui_page_vtbl_t *v)

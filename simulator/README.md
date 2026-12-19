@@ -51,3 +51,5 @@ cd simulator
 - 已经实测：首页点「操作」→ page1；返回→首页；点「挤出」→page5，进入时日志出现 T0 / M105 / M221 S100；
   点 T0 右箭头 → M104 T0 S100（源码 UI_TEMP_MAX=100，所以被限到 100）。
 - 局限：只做单点点击（on_press→on_release→on_tap→on_poll），没有长按/拖动/滑条；状态是假数据；命令序列按 ui_marlin.cpp 的格式在 sim_stubs 中重建，不是真机串口抓包。
+
+调试接口：`/printing?on=1` / `/printing?on=0` 可在模拟器里切换「打印中」状态（用于验证打印中不能点 T0/T1 切喷头）。
