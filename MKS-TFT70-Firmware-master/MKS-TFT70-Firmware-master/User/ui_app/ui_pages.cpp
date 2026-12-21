@@ -1748,8 +1748,19 @@ static void home_poll(void)
 		draw_list_update(); /* 打印状态 / 文件列表 */
 	else
 		chrome_xyz_refresh(0);
-	if (ui_marlin_temp_take_dirty())
-		home_draw_ext_temps();
+	{
+		static int last0 = -1000, last1 = -1000;
+		int dirty = ui_marlin_temp_take_dirty();
+		int c0 = ui_marlin_temp_cur(0);
+		int c1 = ui_marlin_temp_cur(1);
+
+		/* 即使 dirty 标志漏了：值变化也重画（首页挤出按钮两侧温度） */
+		if ((dirty || c0 != last0 || c1 != last1) && s_press_tgt != HOME_CELL_EXT) {
+			last0 = c0;
+			last1 = c1;
+			home_draw_ext_temps();
+		}
+	}
 }
 
 void ui_page_home_bind(ui_page_vtbl_t *v)
@@ -2114,6 +2125,8 @@ static void preheat_cell(int c)
 	else if (c == 2) { sprintf(cmd, "M140 S%d", 60); ui_marlin_send(cmd); }
 	else if (c == 3) ui_marlin_send("M140 S0");
 	else if (c == 7) ui_page_goto(UI_PAGE_TOOL);
+	if (c >= 0 && c <= 3)
+		ui_marlin_temp_kick(); /* 预热/热床发完命令立刻回读一次温度 */
 }
 
 static sub_def_t s_preheat = {
