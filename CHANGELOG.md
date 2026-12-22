@@ -5,6 +5,12 @@
 > 原 TFT 固件的 .git 只有 2026-08-10 的一个初始提交，之后 85 个文件（git status 100 条）是未提交改动。
 > 2026-09-29 的修复摘要来自 Cursor 会话「mks tft7.0 belt printUI」，属于导航级整理，细节以源码为准。
 
+## 2026-12-22 — 加温等待时温度不刷新：Marlin AutoReport 修复
+
+- 根因：SD 打印命令 command.port 无效 → wait 循环 print_heater_states 被 mask 0 吞掉；`wait_for_heatup` 时 M155 auto report 也被 early return。
+- 改 Marlin/Temperature.cpp：AutoReportTemp::report() 去掉 wait_for_heatup 早退，M155 报告用 SerialMask::All 广播。
+- 重编 mks_monster8.bin 128,836 B sha256 9177da51…；详见 docs/FIX_2026-12-22_marlin_temp_wait.md。未上机实测。
+
 ## 2026-12-21 — 首页挤出按钮 T0/T1 温度不刷新修复
 
 - `home_poll()` 增加数值比较兜底：`ui_marlin_temp_cur(0/1)` 变化即重画首页挤出按钮两侧温度。
@@ -18,6 +24,3 @@
 - 详见 docs/FIX_2026-12-19_extrude_page.md；未上机实测。
 
 ## 2026-12-19 — 重编 + GitHub 归档
-
-- 按 2026-09-30 最新源码重编 **MKS TFT70 屏固件**（xPack GNU Arm Embedded GCC 14.2.1）：
-  - `build/mkstft70.bin`（0x08000000，ST-Link）402,000 B → `刷机文件/mkstft70.bin`

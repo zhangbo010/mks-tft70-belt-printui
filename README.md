@@ -30,6 +30,7 @@
 - **本地 UI 模拟器**：主机端渲染真实的 `User/ui_app` 绘制代码，产出 9 张 480×800 截图与交互式 G-code 控制台（`http://127.0.0.1:8777/`）。
 - **2026-12-19 重编**：按 2026-09-30 最新源码重编屏固件与主板固件，使用 xPack GNU Arm Embedded GCC 14.2.1 + PlatformIO Core 6.1.19；**重编产物未上机实测**。
 - **挤出页误发 G-code 修复**：进入挤出页不再发 `T0` / `M105` / `M221 S100`；打印中 `T0` / `T1` 只能调温，不能切换喷头。
+- **首页挤出温度刷新修复**：TFT 侧 `home_poll()` 值变化比较兜底 + 预热后 `ui_marlin_temp_kick()`；Marlin 侧 AutoReport 在 `wait_for_heatup` 期间继续广播（修 SD 打印 M109 加热等待期间温度不刷新）。
 - **发布归档**：Release `v2026.09.30` 提供源码快照、固件包、单独固件文件、模拟器包和 SHA256SUMS。
 
 ---
@@ -38,8 +39,8 @@
 
 | 形态 | 状态 | 说明 |
 | --- | --- | --- |
-| MKS TFT70 屏固件（2026-12-19 重编） | 已编译，**未上机实测** | xPack Arm GNU 14.2.1；`mkstft70.bin` / `mkstft70_sd.bin` 各 401,968 B |
-| MKS Monster8 主板固件（2026-12-19 重编） | 已重编，**未上机实测** | Marlin 2.1.3-b2；`mks_monster8.bin` 128,844 B |
+| MKS TFT70 屏固件（2026-12-21 重编） | 已编译，**未上机实测** | xPack Arm GNU 14.2.1；`mkstft70.bin` / `mkstft70_sd.bin` 各 402,016 B |
+| MKS Monster8 主板固件（2026-12-22 重编） | 已重编，**未上机实测** | Marlin 2.1.3-b2；`mks_monster8.bin` 128,836 B |
 | 主机端 UI 模拟器 | 模拟器验证通过（2026-12-19） | 渲染级模拟，不代表真机表现，不能替代真机测试 |
 | 最新源码 | 最后修改 2026-09-30 13:11:38 | 原始 git 初始提交 2026-08-10 01:08:23 |
 | 发布 | `v2026.09.30` | 最新 Release，2026-12-19 发布 |
@@ -244,7 +245,7 @@ cd LTY_Marlin-2.1.3-b2
 - 屏固件：make -j8 与 make -j8 SD=1 都成功；向量表已检查：SP 在 0x20000000 段，SD 版 reset 在 0x0800C000 区。
 - 主板：见 [docs/REBUILD_2026-12-19.md](docs/REBUILD_2026-12-19.md)。
 - 本次没有上机，也没有烧录验证；请在实机验证后再下结论。
-- 17:10 的挤出页修复后重新编过一次：最终当前哈希以 [docs/FIX_2026-12-19_extrude_page.md](docs/FIX_2026-12-19_extrude_page.md) 为准（旧哈希是第一次重编的记录，第一次重编产物 402,000 B → 最终 401,968 B）。
+- 后续 12-21 首页温度修复（docs/FIX_2026-12-21_home_temp.md）与 12-22 Marlin AutoReport 修复（docs/FIX_2026-12-22_marlin_temp_wait.md）后的哈希以这两篇为准；本节是 12-19 的记录。
 
 ### 挤出页误发 G-code 修复（2026-12-19 17:10）
 
@@ -269,8 +270,8 @@ cd LTY_Marlin-2.1.3-b2
 **重新编译**
 
 - `make -j8` → NORMAL_EXIT:0；`make -j8 SD=1` → SD_EXIT:0（xPack Arm GNU 14.2.1）。
-- 新 `mkstft70.bin`：401,968 B，sha256 `d0be69db5d036c1bfdd97dbe4463a88cb76a7e27854cc2353f9b84dfeabaf169`
-- 新 `mkstft70_sd.bin`：401,968 B，sha256 `fd6591336b346c7994686b62ba009ff95e1041ec3152eaf20aa443a366c9fec9`
+- 新 `mkstft70.bin`：402,016 B，sha256 `b1cb231a4e4bf29435de9889aaffa6463697a64a6d70e804822b554dd72f42ce`
+- 新 `mkstft70_sd.bin`：402,016 B，sha256 `b092aee002ab643d955cc2bc5798062aab820745ecf16934ea9519076e37e4de`
 - 已同步 `刷机文件/` 和 `build_gcc/sd_out/`。
 
 **未做 / 注意**
@@ -282,9 +283,9 @@ cd LTY_Marlin-2.1.3-b2
 
 | 文件 | 大小 | SHA-256 |
 | --- | ---: | --- |
-| `mkstft70.bin`（ST-Link，0x08000000） | 401,968 B | `d0be69db5d036c1bfdd97dbe4463a88cb76a7e27854cc2353f9b84dfeabaf169` |
-| `mkstft70_sd.bin`（SD，0x0800C000，改名 `mkstft70.bin` 放 SD 根目录） | 401,968 B | `fd6591336b346c7994686b62ba009ff95e1041ec3152eaf20aa443a366c9fec9` |
-| `mks_monster8.bin`（主板，0x0800C000） | 128,844 B | `e2d5d04f93942826537a53aa779b3b88400e63d411f754c5befb8d644fe10686` |
+| `mkstft70.bin`（ST-Link，0x08000000） | 402,016 B | `b1cb231a4e4bf29435de9889aaffa6463697a64a6d70e804822b554dd72f42ce` |
+| `mkstft70_sd.bin`（SD，0x0800C000，改名 `mkstft70.bin` 放 SD 根目录） | 402,016 B | `b092aee002ab643d955cc2bc5798062aab820745ecf16934ea9519076e37e4de` |
+| `mks_monster8.bin`（主板，0x0800C000） | 128,836 B | `9177da519e66a640a3d7edb83e26e71e2555fbf87842c1e3534d65ec3c9cbfc8` |
 
 ---
 
