@@ -5,6 +5,12 @@
 > 原 TFT 固件的 .git 只有 2026-08-10 的一个初始提交，之后 85 个文件（git status 100 条）是未提交改动。
 > 2026-09-29 的修复摘要来自 Cursor 会话「mks tft7.0 belt printUI」，属于导航级整理，细节以源码为准。
 
+## 2026-12-22 15:02 — 追加：wait 循环温度报告广播到所有串口
+
+- 只移除 wait_for_heatup 早退不够（SD 文件可能没启用 M155）。
+- wait_for_hotend/wait_for_bed/chamber/cooler 每秒报告加 `PORT_REDIRECT(SerialMask::All)` … `PORT_RESTORE()`，不再被 SD 命令的无效 port mask 0 丢掉。
+- 新 mks_monster8.bin 128,876 B，sha256 a30cb531…。
+
 ## 2026-12-22 — 加温等待时温度不刷新：Marlin AutoReport 修复
 
 - 根因：SD 打印命令 command.port 无效 → wait 循环 print_heater_states 被 mask 0 吞掉；`wait_for_heatup` 时 M155 auto report 也被 early return。

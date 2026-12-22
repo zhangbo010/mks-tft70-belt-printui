@@ -32,3 +32,11 @@ TFT 侧 12-21 的两处改动保留。
 
 - 仅按代码路径和编译验证；未上机实测。
 - 若实际是通过 预热页「加热」发 M104（不是 M109/M190），wait_for_heatup 为 false，这条不是它的路径。
+## 15:02 追加（上一版刷后仍不刷新）
+
+用户确认是 **SD 卡 G-code 里的 M109**，升温全程数字不动、恒温后才变。上一条只去掉 `wait_for_heatup` 早退还不够（如果 M155 S2 没生效/被文件停掉，就没有报告可发）。
+
+再改：`wait_for_hotend` / `wait_for_bed` / chamber / cooler 等待循环里的每秒 `print_heater_states()` 现在包上 `PORT_REDIRECT(SerialMask::All); ... SERIAL_EOL(); PORT_RESTORE();`。这些报告的原始输出走 SD 命令的无效 port（mask 0）会被丢掉；改成广播后 TFT 必收到，不依赖 M155。
+
+- 新 `mks_monster8.bin`：128,876 B，sha256 `a30cb531a61f23a1366ff63d4557f1ba1d7d1b89a298a7e184ae88acc34ba3dd`
+- 仍保留 AutoReportTemp 的 wait_for_heatup 早退移除。未上机验证。
