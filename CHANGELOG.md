@@ -5,6 +5,11 @@
 > 原 TFT 固件的 .git 只有 2026-08-10 的一个初始提交，之后 85 个文件（git status 100 条）是未提交改动。
 > 2026-09-29 的修复摘要来自 Cursor 会话「mks tft7.0 belt printUI」，属于导航级整理，细节以源码为准。
 
+## 2026-12-23 — 取消温度稳定等待（Marlin TEMP_RESIDENCY_TIME=0）
+
+- `Configuration.h`：`TEMP_RESIDENCY_TIME` / `TEMP_BED_RESIDENCY_TIME` / `TEMP_CHAMBER_RESIDENCY_TIME` 10s → 0；到温即退出 M109/M190，不再等 ±1℃ 稳定窗口。
+- 重编 mks_monster8.bin 128,532 B，sha256 296071d2…；详见 docs/FIX_2026-12-23_temp_residency.md。未上机验证。
+
 ## 2026-12-22 15:02 — 追加：wait 循环温度报告广播到所有串口
 
 - 只移除 wait_for_heatup 早退不够（SD 文件可能没启用 M155）。
@@ -22,11 +27,3 @@
 - `home_poll()` 增加数值比较兜底：`ui_marlin_temp_cur(0/1)` 变化即重画首页挤出按钮两侧温度。
 - 预热页发完 M104/M140 后 `ui_marlin_temp_kick()`，立刻 M105 回读。
 - 重编 TFT70 两个镜像，402,016 B；详见 docs/FIX_2026-12-21_home_temp.md。未上机验证。
-
-## 2026-12-19 17:10 — 挤出页误发 G-code 修复（重编）
-
-- 进入挤出页不再发 T0 / M105 / M221 S100；打印中 T0/T1 只可调温，不能切换喷头（`ui_marlin_print_active()` 守卫）。
-- 重新编译 TFT70 两个镜像：401,968 B；`mkstft70.bin` sha256 d0be69db…，`mkstft70_sd.bin` sha256 fd659133…。
-- 详见 docs/FIX_2026-12-19_extrude_page.md；未上机实测。
-
-## 2026-12-19 — 重编 + GitHub 归档
